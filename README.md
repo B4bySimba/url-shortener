@@ -1,8 +1,8 @@
 # URL Shortener
 
 A URL shortener with two interchangeable short-code strategies, click analytics that never
-store an IP address, a **hand-written LRU cache**, and a server-rendered dashboard whose
-charts are **inline SVG computed from scratch** - no charting library, no client-side
+store an IP address, a hand-written LRU cache, and a server-rendered dashboard whose
+charts are inline SVG computed from scratch - no charting library, no client-side
 JavaScript, no external requests.
 
 Zero runtime dependencies.
@@ -57,21 +57,21 @@ hit rate: 99.0%
 
 ## Feature checklist
 
-- ✅ Shorten, redirect, custom aliases, expiry dates, password-protected links, soft delete
-- ✅ **Two code strategies**: base62-over-Snowflake counter and collision-safe random - compared below
-- ✅ 302 by default with `no-store` (301 available) - the reasoning is the interesting part
-- ✅ Click analytics: timestamp, referrer, User-Agent → browser/OS/device, country, unique vs total
-- ✅ **Hand-written LRU cache** (Map + doubly-linked list, O(1) get/set/evict) with TTL and stats
-- ✅ Analytics JSON API + **server-rendered dashboard with inline SVG charts, no chart library**
-- ✅ Charts: validated palette, light **and** dark mode, legend + direct labels, hover tooltips, table fallback
-- ✅ Bot filtering (recorded and reported separately, excluded from headline numbers)
-- ✅ Rate limiting on the write API with `Retry-After`
-- ✅ `javascript:` / `data:` / `file:` targets rejected; reserved aliases blocked; referrer text escaped
-- ✅ Graceful shutdown, structured logging, env config, `.env.example`
-- ⬜ Real IP→country database - requires a licensed MaxMind-class dataset; the `GeoResolver`
+- Shorten, redirect, custom aliases, expiry dates, password-protected links, soft delete
+- **Two code strategies**: base62-over-Snowflake counter and collision-safe random - compared below
+- 302 by default with `no-store` (301 available) - the reasoning is the interesting part
+- Click analytics: timestamp, referrer, User-Agent → browser/OS/device, country, unique vs total
+- **Hand-written LRU cache** (Map + doubly-linked list, O(1) get/set/evict) with TTL and stats
+- Analytics JSON API + server-rendered dashboard with inline SVG charts, no chart library
+- Charts: validated palette, light and dark mode, legend + direct labels, hover tooltips, table fallback
+- Bot filtering (recorded and reported separately, excluded from headline numbers)
+- Rate limiting on the write API with `Retry-After`
+- `javascript:` / `data:` / `file:` targets rejected; reserved aliases blocked; referrer text escaped
+- Graceful shutdown, structured logging, env config, `.env.example`
+- Real IP→country database - requires a licensed MaxMind-class dataset; the `GeoResolver`
   interface + a deterministic mock ship instead (see design.md)
-- ⬜ Durable storage - `MemoryLinkStore` implements `LinkStore`; swap freely
-- ⬜ Link editing and QR codes - mechanical / a separate project
+- Durable storage - `MemoryLinkStore` implements `LinkStore`; swap freely
+- Link editing and QR codes - mechanical / a separate project
 
 ## API reference
 
@@ -119,12 +119,12 @@ aggregate → /stats/:code → inline SVG dashboard
 | | Counter (Snowflake → base62) | Random (CSPRNG) |
 |---|---|---|
 | Uniqueness | Guaranteed by construction | Probabilistic |
-| Collision check | **None needed** | Required, retries |
-| Enumerable? | **Yes** - `1z` implies `1y` exists | No |
+| Collision check | None needed | Required, retries |
+| Enumerable? | Yes - `1z` implies `1y` exists | No |
 | Best for | High volume, public links | Unlisted / semi-private links |
 
 Snowflake layout: `41 bits ms timestamp | 10 bits machine id | 12 bits sequence` - unique and
-time-ordered across up to 1024 nodes with **zero coordination**.
+time-ordered across up to 1024 nodes with zero coordination.
 
 Full explanations - the 301-vs-302 argument, the privacy design of visitor hashing, and the
 chart methodology - are in [docs/design.md](docs/design.md).
@@ -151,9 +151,9 @@ From `pnpm run example` (400 redirects across 4 links):
 
 | Metric | Value |
 |---|---|
-| Cache hit rate | **99.0%** (400 hits / 4 misses) |
+| Cache hit rate | 99.0% (400 hits / 4 misses) |
 | Dashboard size | ~19 KB, fully self-contained |
-| External requests by the dashboard | **0** |
+| External requests by the dashboard | 0 |
 
 The cache number is the meaningful one: the redirect path touches the store once per link
 and is served from memory thereafter.

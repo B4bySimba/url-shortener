@@ -3,7 +3,7 @@
  *
  * User-Agent strings are a historical joke - every browser claims to be every other browser
  * ("Mozilla/5.0 ... like Gecko ... Safari/537.36" appears in Chrome, Edge, and Opera). The
- * only workable approach is **ordered matching**: test the most specific, most-recently
+ * only workable approach is ordered matching: test the most specific, most-recently
  * invented tokens first, because the general ones appear inside the specific ones.
  *
  * Order matters, e.g. Edge must be tested before Chrome, and Chrome before Safari.

@@ -10,12 +10,12 @@ clicks without storing personal data, and how you draw a chart without a chart l
 
 Both strategies ship, because neither is universally correct.
 
-| | **Counter** (Snowflake → base62) | **Random** (CSPRNG) |
+| | Counter (Snowflake → base62) | Random (CSPRNG) |
 |---|---|---|
 | Uniqueness | Guaranteed by construction | Probabilistic |
-| Collision check | **None needed** | Required; retry on hit |
+| Collision check | None needed | Required; retry on hit |
 | Code length | Grows with volume | Fixed (7 chars) |
-| Enumerable? | **Yes** - `1z` implies `1y`, `20` exist | No |
+| Enumerable? | Yes - `1z` implies `1y`, `20` exist | No |
 | Distributed? | Yes, up to 1024 nodes, no coordination | Yes |
 | Right for | High volume, public/non-sensitive links | Anything unlisted or semi-private |
 
@@ -32,7 +32,7 @@ not a hardcoded decision.
 Two robustness details the tests forced out:
 - **Sequence overflow.** More than 4096 ids in one millisecond exhausts the 12-bit sequence;
   the generator spins to the next millisecond rather than emit a duplicate.
-- **Clock going backwards** (NTP correction) or a clock **before the epoch** both throw
+- **Clock going backwards** (NTP correction) or a clock before the epoch both throw
   immediately. The second case was a real bug: a pre-epoch timestamp produced a negative id
   that only exploded later, in base62 encoding, with an unhelpful message.
 
@@ -48,7 +48,7 @@ again - which means:
 
 That last point is the killer. Links get edited; links get taken down for abuse. Since a
 shortener's product *is* the indirection, giving it up permanently is the wrong default. We
-send **302** plus `Cache-Control: no-store` so every click reaches us, and expose `301` as a
+send 302 plus `Cache-Control: no-store` so every click reaches us, and expose `301` as a
 config option for links you're certain will never change.
 
 ## The LRU cache
@@ -68,10 +68,10 @@ swaps only, no scanning or sorting.
 
 JavaScript's `Map` preserves insertion order, so you *can* build an LRU on `Map` alone by
 deleting and re-inserting on access. That is also O(1) amortized and is what I'd write in
-production. It is not what's here, because the linked list **is** the lesson - the `Map`
+production. It is not what's here, because the linked list is the lesson - the `Map`
 trick hides the mechanism this project exists to show.
 
-Measured in the demo: **99% hit rate** on 400 redirects across 4 links.
+Measured in the demo: 99% hit rate on 400 redirects across 4 links.
 
 ## Analytics without storing personal data
 
@@ -85,7 +85,7 @@ across restarts - deliberately limiting how long a visitor can be tracked.
 The tradeoffs are real and worth stating:
 - Shared NAT (an office, a mobile carrier) collapses many people into one "visitor".
 - A browser update changes the UA and creates a "new" visitor.
-- It is a **deduplication key**, not an identity. That's the correct amount of power for a
+- It is a deduplication key, not an identity. That's the correct amount of power for a
   click counter to have.
 
 Bots are recorded but flagged, and excluded from headline numbers by default. Detection is
@@ -100,28 +100,28 @@ requests**. Everything is computed in TypeScript: scales, tick positions, path `
 label anchors.
 
 Chart form follows the data's job:
-- **Clicks over time** → line chart. Two series (total, unique) share **one axis**, because
+- **Clicks over time** → line chart. Two series (total, unique) share one axis, because
   they are the same unit. A dual axis here would be actively misleading.
 - **Referrers / countries / browsers / devices** → horizontal bars. Category names are long;
   horizontal bars give them room without rotated text.
 - **Headline totals** → stat tiles. Four numbers do not need a chart.
 
 The palette is the validated default from the data-viz method - categorical slots 1 and 2,
-run through the validator in **both** modes:
+run through the validator in both modes:
 
 ```
 light (#2a78d6, #eb6834) - CVD ΔE 24.7, normal-vision ΔE 33.6, contrast ≥3:1 → PASS
 dark  (#3987e5, #d95926) - CVD ΔE 26.8, normal-vision ΔE 31.8, contrast ≥3:1 → PASS
 ```
 
-Dark mode uses **separately chosen steps**, not an inverted filter, and is declared under
+Dark mode uses separately chosen steps, not an inverted filter, and is declared under
 both `prefers-color-scheme` and a `data-theme` attribute so a user toggle wins over the OS
 setting.
 
 Accessibility, since color alone is never sufficient:
-- Two series ⇒ a legend **and** a direct label on each series' final point.
+- Two series ⇒ a legend and a direct label on each series' final point.
 - Every bar and data point carries a `<title>` for native hover tooltips.
-- Every chart is followed by a collapsible **data table** with the exact numbers.
+- Every chart is followed by a collapsible data table with the exact numbers.
 - Bars use 4px rounded ends and a 2px gap; grid and axes are recessive; all text uses ink
   tokens rather than series colors.
 
@@ -143,13 +143,13 @@ shortener dashboard that renders `<img onerror=...>` from a `Referer` header is 
 
 ## What I skipped
 
-- ⬜ **Real geo data.** Requires a licensed MaxMind-class database - far too large to vendor
+- **Real geo data.** Requires a licensed MaxMind-class database - far too large to vendor
   and a runtime dependency doing exactly what this project demonstrates. The `GeoResolver`
   interface is the deliverable; `MockGeoResolver` is deterministic so tests are stable.
-- ⬜ **Durable storage.** `MemoryLinkStore` implements `LinkStore`; swapping in SQLite or
+- **Durable storage.** `MemoryLinkStore` implements `LinkStore`; swapping in SQLite or
   Postgres touches nothing else.
-- ⬜ **Link editing** (changing a target after creation) - mechanical CRUD, no new ideas.
-- ⬜ **QR codes** - a fun addition but a separate encoding project.
+- **Link editing** (changing a target after creation) - mechanical CRUD, no new ideas.
+- **QR codes** - a fun addition but a separate encoding project.
 
 ## What production would add
 
