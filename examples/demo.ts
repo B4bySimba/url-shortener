@@ -55,14 +55,14 @@ async function main(): Promise<void> {
       })
     ).json()) as Record<string, string>;
 
-  rule("1. Creating links — both code strategies");
+  rule("1. Creating links - both code strategies");
   const counter = await create({ target: "https://example.com/blog/how-url-shorteners-work" });
   const random = await create({ target: "https://example.com/random", strategy: "random" });
   const custom = await create({ target: "https://example.com/docs", alias: "docs" });
   const secret = await create({ target: "https://example.com/private", password: "hunter2" });
 
-  out(`counter strategy: /${counter["code"]}   (base62 of a Snowflake id — sequential)`);
-  out(`random strategy:  /${random["code"]}   (CSPRNG — unguessable)`);
+  out(`counter strategy: /${counter["code"]}   (base62 of a Snowflake id - sequential)`);
+  out(`random strategy:  /${random["code"]}   (CSPRNG - unguessable)`);
   out(`custom alias:     /${custom["code"]}`);
   out(`protected:        /${secret["code"]}   (password required)`);
 

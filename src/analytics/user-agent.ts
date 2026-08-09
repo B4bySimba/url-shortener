@@ -1,7 +1,7 @@
 /**
  * A small User-Agent parser: browser, OS, and device class.
  *
- * User-Agent strings are a historical joke — every browser claims to be every other browser
+ * User-Agent strings are a historical joke - every browser claims to be every other browser
  * ("Mozilla/5.0 ... like Gecko ... Safari/537.36" appears in Chrome, Edge, and Opera). The
  * only workable approach is **ordered matching**: test the most specific, most-recently
  * invented tokens first, because the general ones appear inside the specific ones.
@@ -24,7 +24,7 @@ interface Rule {
   pattern: RegExp; // capture group 1 = version, when available
 }
 
-// Most specific first — see the note above about UA impersonation.
+// Most specific first - see the note above about UA impersonation.
 const BROWSERS: Rule[] = [
   { name: "Edge", pattern: /Edg(?:e|A|iOS)?\/([\d.]+)/ },
   { name: "Opera", pattern: /(?:OPR|Opera)\/([\d.]+)/ },

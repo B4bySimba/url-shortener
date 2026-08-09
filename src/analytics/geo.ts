@@ -6,7 +6,7 @@
  * demonstrating. So the *interface* is the deliverable: a production deployment implements
  * `GeoResolver` against MaxMind, and nothing else changes.
  *
- * `MockGeoResolver` is deterministic — it hashes the IP into a fixed country list — so tests
+ * `MockGeoResolver` is deterministic - it hashes the IP into a fixed country list - so tests
  * assert on stable output without a network or a database.
  */
 
@@ -37,7 +37,7 @@ const COUNTRIES: GeoLocation[] = [
 export class MockGeoResolver implements GeoResolver {
   lookup(ip: string): GeoLocation {
     if (!ip || isPrivate(ip)) return UNKNOWN;
-    // FNV-1a: tiny, fast, and stable across runs — the point is determinism, not crypto.
+    // FNV-1a: tiny, fast, and stable across runs - the point is determinism, not crypto.
     let hash = 2166136261;
     for (let i = 0; i < ip.length; i++) {
       hash ^= ip.charCodeAt(i);
@@ -47,7 +47,7 @@ export class MockGeoResolver implements GeoResolver {
   }
 }
 
-/** A resolver that knows nothing — the honest default when no database is configured. */
+/** A resolver that knows nothing - the honest default when no database is configured. */
 export class NullGeoResolver implements GeoResolver {
   lookup(): GeoLocation {
     return UNKNOWN;

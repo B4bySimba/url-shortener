@@ -3,8 +3,8 @@
  *
  * The data structure is the classic pairing:
  *
- *   Map<key, Node>          — O(1) lookup by key
- *   doubly-linked list      — O(1) move-to-front and O(1) evict-from-back
+ *   Map<key, Node>          - O(1) lookup by key
+ *   doubly-linked list      - O(1) move-to-front and O(1) evict-from-back
  *
  *       head (most recent)                          tail (least recent)
  *         ┌─────┐    ┌─────┐    ┌─────┐    ┌─────┐
@@ -13,7 +13,7 @@
  *                                             ↑ evicted first
  *
  * A `get` unlinks the node and relinks it at the head. A `set` past capacity drops the tail.
- * Both are pointer swaps — no scanning, no sorting, no timestamps.
+ * Both are pointer swaps - no scanning, no sorting, no timestamps.
  *
  * (JS `Map` preserves insertion order, so a cache can be built on `Map` alone by deleting
  * and re-inserting on access. That is O(1) amortized too, but it hides the mechanism, and
@@ -119,7 +119,7 @@ export class LruCache<K, V> {
     this.tail = undefined;
   }
 
-  /** Keys ordered most-recently-used first — mainly for tests and introspection. */
+  /** Keys ordered most-recently-used first - mainly for tests and introspection. */
   keys(): K[] {
     const out: K[] = [];
     for (let node = this.head; node; node = node.next) out.push(node.key);

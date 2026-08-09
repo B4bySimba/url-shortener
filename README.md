@@ -1,8 +1,8 @@
-# 04 — URL Shortener
+# URL Shortener
 
 A URL shortener with two interchangeable short-code strategies, click analytics that never
 store an IP address, a **hand-written LRU cache**, and a server-rendered dashboard whose
-charts are **inline SVG computed from scratch** — no charting library, no client-side
+charts are **inline SVG computed from scratch** - no charting library, no client-side
 JavaScript, no external requests.
 
 Zero runtime dependencies.
@@ -36,9 +36,9 @@ curl -s localhost:3004/api/links/5kXm2/analytics | jq '{totalClicks, uniqueClick
 Real output from `pnpm run example`:
 
 ```
-1. Creating links — both code strategies
-counter strategy: /1ZBnQdW1   (base62 of a Snowflake id — sequential)
-random strategy:  /Xk9mQ2p    (CSPRNG — unguessable)
+1. Creating links - both code strategies
+counter strategy: /1ZBnQdW1   (base62 of a Snowflake id - sequential)
+random strategy:  /Xk9mQ2p    (CSPRNG - unguessable)
 
 3. Analytics
 total clicks (humans): 292
@@ -58,8 +58,8 @@ hit rate: 99.0%
 ## Feature checklist
 
 - ✅ Shorten, redirect, custom aliases, expiry dates, password-protected links, soft delete
-- ✅ **Two code strategies**: base62-over-Snowflake counter and collision-safe random — compared below
-- ✅ 302 by default with `no-store` (301 available) — the reasoning is the interesting part
+- ✅ **Two code strategies**: base62-over-Snowflake counter and collision-safe random - compared below
+- ✅ 302 by default with `no-store` (301 available) - the reasoning is the interesting part
 - ✅ Click analytics: timestamp, referrer, User-Agent → browser/OS/device, country, unique vs total
 - ✅ **Hand-written LRU cache** (Map + doubly-linked list, O(1) get/set/evict) with TTL and stats
 - ✅ Analytics JSON API + **server-rendered dashboard with inline SVG charts, no chart library**
@@ -68,10 +68,10 @@ hit rate: 99.0%
 - ✅ Rate limiting on the write API with `Retry-After`
 - ✅ `javascript:` / `data:` / `file:` targets rejected; reserved aliases blocked; referrer text escaped
 - ✅ Graceful shutdown, structured logging, env config, `.env.example`
-- ⬜ Real IP→country database — requires a licensed MaxMind-class dataset; the `GeoResolver`
+- ⬜ Real IP→country database - requires a licensed MaxMind-class dataset; the `GeoResolver`
   interface + a deterministic mock ship instead (see design.md)
-- ⬜ Durable storage — `MemoryLinkStore` implements `LinkStore`; swap freely
-- ⬜ Link editing and QR codes — mechanical / a separate project
+- ⬜ Durable storage - `MemoryLinkStore` implements `LinkStore`; swap freely
+- ⬜ Link editing and QR codes - mechanical / a separate project
 
 ## API reference
 
@@ -89,7 +89,7 @@ hit rate: 99.0%
 Errors: `400` invalid target/alias · `401` password required · `404` unknown code ·
 `409` alias taken · `410` expired or deleted · `429` rate limited.
 
-**Library** — `LinkService`, `ClickTracker`, `LruCache`, `SnowflakeGenerator`,
+**Library** - `LinkService`, `ClickTracker`, `LruCache`, `SnowflakeGenerator`,
 `encodeBase62`/`decodeBase62`, `parseUserAgent`, `isBot`, `renderDashboard`.
 
 ## How it works
@@ -120,14 +120,14 @@ aggregate → /stats/:code → inline SVG dashboard
 |---|---|---|
 | Uniqueness | Guaranteed by construction | Probabilistic |
 | Collision check | **None needed** | Required, retries |
-| Enumerable? | **Yes** — `1z` implies `1y` exists | No |
+| Enumerable? | **Yes** - `1z` implies `1y` exists | No |
 | Best for | High volume, public links | Unlisted / semi-private links |
 
-Snowflake layout: `41 bits ms timestamp | 10 bits machine id | 12 bits sequence` — unique and
+Snowflake layout: `41 bits ms timestamp | 10 bits machine id | 12 bits sequence` - unique and
 time-ordered across up to 1024 nodes with **zero coordination**.
 
-Full explanations — the 301-vs-302 argument, the privacy design of visitor hashing, and the
-chart methodology — are in [docs/design.md](docs/design.md).
+Full explanations - the 301-vs-302 argument, the privacy design of visitor hashing, and the
+chart methodology - are in [docs/design.md](docs/design.md).
 
 ## Design decisions & tradeoffs
 
@@ -135,10 +135,10 @@ chart methodology — are in [docs/design.md](docs/design.md).
   never change or delete the link. Since indirection *is* the product, giving it up
   permanently is the wrong default.
 - **Hash visitors, never store IPs.** `SHA256(salt + ip + ua)` with a per-process salt gives
-  stable deduplication with no personal data at rest. It's a dedup key, not an identity —
+  stable deduplication with no personal data at rest. It's a dedup key, not an identity -
   shared NAT collapses visitors, and that's the right amount of power.
 - **The linked list is written out on purpose.** A `Map`-only LRU is also O(1) and is what
-  I'd ship — but it hides the mechanism this project exists to demonstrate.
+  I'd ship - but it hides the mechanism this project exists to demonstrate.
 - **Broad bot detection.** A false positive skews one number; a false negative pollutes every
   metric.
 - **Charts computed by hand.** Scales, ticks, path strings, and label anchors are all

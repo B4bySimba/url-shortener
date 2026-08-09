@@ -1,13 +1,13 @@
 /**
  * Base62 encoding and two short-code generation strategies.
  *
- * Base62 uses [0-9A-Za-z] — every character is URL-safe with no escaping, and it packs more
+ * Base62 uses [0-9A-Za-z] - every character is URL-safe with no escaping, and it packs more
  * value per character than hex (62^n vs 16^n). Seven characters cover 3.5 trillion codes.
  *
  * Two strategies, compared in the README:
  *
  *   COUNTER (Snowflake-ish): encode a monotonically increasing id. Codes are guaranteed
- *   unique with zero collision checks — the database never has to answer "does this exist?"
+ *   unique with zero collision checks - the database never has to answer "does this exist?"
  *   The cost is that codes are *enumerable*: seeing `1z` tells you `1y` and `20` exist, so
  *   an attacker can walk the whole namespace.
  *
@@ -54,7 +54,7 @@ export function randomCode(length = 7): string {
 /**
  * A Snowflake-ish 64-bit id: 41 bits of millisecond timestamp, 10 bits of machine id, 12
  * bits of per-millisecond sequence. Ids are time-ordered and unique across up to 1024 nodes
- * without any coordination — the property that makes them attractive at scale.
+ * without any coordination - the property that makes them attractive at scale.
  *
  * When the sequence overflows within one millisecond we spin to the next millisecond rather
  * than risk a duplicate.
@@ -78,7 +78,7 @@ export class SnowflakeGenerator {
     if (timestamp === this.lastTimestamp) {
       this.sequence = (this.sequence + 1n) & 0xfffn; // 12 bits
       if (this.sequence === 0n) {
-        // Sequence exhausted this millisecond — wait for the clock to advance.
+        // Sequence exhausted this millisecond - wait for the clock to advance.
         while (BigInt(this.now()) <= this.lastTimestamp) {
           /* spin */
         }
@@ -119,7 +119,7 @@ export function validateAlias(alias: string): string[] {
   if (!/^[A-Za-z0-9_-]+$/.test(alias)) {
     problems.push("may only contain letters, digits, hyphen, and underscore");
   }
-  if (alias.length < 1 || alias.length > 64) problems.push("must be 1–64 characters");
+  if (alias.length < 1 || alias.length > 64) problems.push("must be 1-64 characters");
   if (isReserved(alias)) problems.push("is a reserved word");
   return problems;
 }

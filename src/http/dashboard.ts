@@ -1,5 +1,5 @@
 /**
- * Server-rendered analytics dashboard with hand-built inline SVG charts — no chart library,
+ * Server-rendered analytics dashboard with hand-built inline SVG charts - no chart library,
  * no client-side JavaScript.
  *
  * Chart choices follow the data's job:
@@ -11,7 +11,7 @@
  *
  * Palette is the validated default (see docs/design.md): categorical slots 1 and 2, which
  * clear the CVD, normal-vision, and contrast gates in both light and dark mode. Both modes
- * are explicitly stepped — dark is not an automatic inversion.
+ * are explicitly stepped - dark is not an automatic inversion.
  *
  * Accessibility: two series get a legend AND direct labels, so identity is never carried by
  * color alone; every bar and point has a <title> for native hover; a data table follows each
@@ -115,7 +115,7 @@ export function renderDashboard(link: Link, analytics: LinkAnalytics, baseUrl: s
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Analytics — /${escapeHtml(link.code)}</title>
+<title>Analytics - /${escapeHtml(link.code)}</title>
 <style>${STYLES}</style>
 </head>
 <body>
@@ -203,7 +203,7 @@ export function lineChart(buckets: TimeBucket[]): string {
   const path = (key: "clicks" | "unique") =>
     buckets.map((b, i) => `${i === 0 ? "M" : "L"}${x(i).toFixed(1)},${y(b[key]).toFixed(1)}`).join(" ");
 
-  // Date labels: first, middle, last only — a label per day would collide.
+  // Date labels: first, middle, last only - a label per day would collide.
   const labelIdx = [...new Set([0, Math.floor((buckets.length - 1) / 2), buckets.length - 1])];
   const xLabels = labelIdx
     .map((i) => {
@@ -246,7 +246,7 @@ ${dataTable(["Date", "Clicks", "Unique"], buckets.filter((b) => b.clicks > 0).ma
 }
 
 /**
- * Horizontal bars — the right form when categories have long names. Single series, so no
+ * Horizontal bars - the right form when categories have long names. Single series, so no
  * legend (the heading names it); every bar is directly labeled with its value.
  */
 export function barChart(items: NamedCount[], label: string): string {
@@ -280,7 +280,7 @@ export function barChart(items: NamedCount[], label: string): string {
 ${dataTable([label, "Clicks"], items.map((i) => [i.name, String(i.count)]))}`;
 }
 
-/** Every chart ships a table view — the accessibility fallback and the precise numbers. */
+/** Every chart ships a table view - the accessibility fallback and the precise numbers. */
 function dataTable(headers: string[], rows: string[][]): string {
   if (rows.length === 0) return "";
   const head = headers

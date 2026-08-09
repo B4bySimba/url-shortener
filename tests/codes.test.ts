@@ -107,7 +107,7 @@ test("user-agent parsing handles the impersonation ordering correctly", () => {
       { browser: "Chrome", os: "Windows", device: "desktop" },
     ],
     [
-      // Edge ALSO says Chrome and Safari — order of testing is what makes this right.
+      // Edge ALSO says Chrome and Safari - order of testing is what makes this right.
       "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Edg/120.0.0.0",
       { browser: "Edge", os: "Windows", device: "desktop" },
     ],

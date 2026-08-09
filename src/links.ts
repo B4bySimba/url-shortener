@@ -1,7 +1,7 @@
 /**
  * The link service: shortening, resolution, expiry, password protection, and soft delete.
  *
- * Resolution is the hot path — every redirect goes through it — so it is fronted by the LRU
+ * Resolution is the hot path - every redirect goes through it - so it is fronted by the LRU
  * cache. The cache stores only what a redirect needs, and is invalidated on any mutation of
  * a link.
  */
@@ -147,7 +147,7 @@ export class LinkService {
     return link;
   }
 
-  /** Soft delete — the row and its analytics survive, and the code is never re-issued. */
+  /** Soft delete - the row and its analytics survive, and the code is never re-issued. */
   remove(code: string): void {
     const link = this.get(code);
     link.deletedAt = this.now();

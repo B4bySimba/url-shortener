@@ -1,7 +1,7 @@
 /**
  * HTTP layer: the redirect hot path, a JSON management API, and the SVG dashboard.
  *
- * The redirect is deliberately the cheapest path in the system — cache lookup, record the
+ * The redirect is deliberately the cheapest path in the system - cache lookup, record the
  * click, respond. Analytics recording never blocks the redirect response.
  */
 

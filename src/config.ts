@@ -14,7 +14,7 @@ export interface Config {
   cacheCapacity: number;
   rateLimitMax: number;
   rateLimitWindowMs: number;
-  /** 301 is cacheable forever by browsers — see the README on why we default to 302. */
+  /** 301 is cacheable forever by browsers - see the README on why we default to 302. */
   redirectStatus: 301 | 302;
   countBots: boolean;
 }
