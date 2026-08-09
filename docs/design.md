@@ -156,4 +156,4 @@ shortener dashboard that renders `<img onerror=...>` from a `Referer` header is 
 Persistent storage with a read replica for the redirect path; a distributed cache (Redis) so
 hit rates survive deploys; click events written to an append-only log and aggregated
 asynchronously rather than counted in memory; abuse detection (malware/phishing target
-scanning) on creation; and per-user ownership with authentication (project 03).
+scanning) on creation; and per-user ownership with authentication (see the [Authentication Service](https://github.com/B4bySimba/auth-service)).
